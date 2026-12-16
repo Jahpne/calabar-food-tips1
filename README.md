@@ -41,6 +41,8 @@ A price list tells a family what food costs. Cort tells them **what to do about 
 4. Families get it on WhatsApp and reply YES or NO.
 5. The team page counts who it helped, and who bought something different because of it.
 
+Our WhatsApp number is already live and linked. Families can join straight away and will receive their weekly tip on the day of the week they choose.
+
 | Tip type | When it is sent |
 |---|---|
 | **Prediction** | The model is sure garri or rice will cost more in 3 months |
@@ -51,7 +53,7 @@ A price list tells a family what food costs. Cort tells them **what to do about 
 
 The rules are checked in this order, and each family gets one tip.
 
-**Families can send:** `JOIN`, `TIP`, `YES`, `NO`, `1`, `2`, `HELP`, `STOP`. After YES, `1` means "I bought something different" and `2` means "I did not".
+**Families can send:** `JOIN`, `TIP`, `YES`, `NO`, `1`, `2`, `HELP`, `STOP`. When joining, they can also choose the day of the week they want their weekly tip (for example `JOIN MON` or `JOIN FRIDAY`). After YES, `1` means "I bought something different" and `2` means "I did not".
 
 **It can work anywhere.** Another city needs its own market names, weekly prices and usual rice-to-garri price. The prediction model learned from Nigerian prices, so another country would need its own training data.
 
@@ -75,7 +77,7 @@ The app starts in **test mode**, which sends no real messages.
 
 **Try the full loop:**
 
-1. Open the pretend phone, press "Hi", then "JOIN".
+1. Open the pretend phone, press "Hi", then "JOIN" (or "JOIN MON").
 2. Open the team page and load the example prices, or enter your own.
 3. Read the tip and send it.
 4. Go back to the phone and reply `YES`, then `1`.
@@ -108,12 +110,12 @@ To connect real WhatsApp, follow [WIRING.md](WIRING.md).
 
 | ID | The system must |
 |---|---|
-| FR1 | Let a family join with `JOIN` and leave with `STOP` |
+| FR1 | Let a family join with `JOIN` (optionally picking a tip day) and leave with `STOP` |
 | FR2 | Let the team enter prices and sizes for five foods at two markets |
 | FR3 | Warn about prices that look like typing mistakes |
 | FR4 | Produce one tip from the week's prices |
 | FR5 | Require a person to check the tip before it is sent |
-| FR6 | Send the tip to every joined family, and retry only failed ones |
+| FR6 | Send the tip to every joined family on their chosen day, and retry only failed ones |
 | FR7 | Record YES/NO answers and whether the family bought differently |
 | FR8 | Take demo bookings from the website |
 
@@ -417,7 +419,7 @@ The sprint began on Monday 14 December 2026 at 4:00 PM.
 
 ## Next steps
 
-1. Link a real WhatsApp number.
-2. Test with 5 to 10 Calabar families. The goal is that at least half say a tip changed something they bought.
-3. Collect weekly Calabar prices, then fine-tune the model at 24 months.
-4. Build the production backend.
+1. Test with 5 to 10 Calabar families. The goal is that at least half say a tip changed something they bought.
+2. Collect weekly Calabar prices, then fine-tune the model at 24 months.
+3. Build the production backend.
+4. Add the option for families to choose which day of the week they want their tip.
