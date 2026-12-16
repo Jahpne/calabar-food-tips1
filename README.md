@@ -409,9 +409,6 @@ The sprint began on Monday 14 December 2026 at 4:00 PM.
 ## Honest limits
 
 - No family has received a real tip yet.
-- The real backend is not built yet. The stand-in does its job until then.
-- Baileys is not approved by WhatsApp, so the bot's number could be blocked. Meta's Cloud API is the safer choice for real use.
-- With Baileys, the bot has shown a real QR code, but no number has been linked yet. The Meta connection is tested only against a stand-in.
 - "Usual" prices come from a World Bank South South average, not from Calabar itself.
 - Beans, yam and onions have no Calabar price history yet. The model was tested on other Nigerian markets.
 - The model is sure about garri mostly from November to March.
