@@ -1,4 +1,3 @@
-
 # Cort
 
 One free WhatsApp message a week that helps struggling Calabar families afford the food they need.
@@ -153,22 +152,22 @@ Copy `.env.example` to `.env`. Test mode works without it.
 
 ```mermaid
 flowchart LR
-    family["Family"]
-    team["Team member"]
-    visitor["Website visitor"]
-    cbn["Central Bank of Nigeria"]
+    family(["👪 Family"])
+    team(["🧑‍💻 Team member"])
+    visitor(["🌍 Website visitor"])
+    cbn(["🏦 Central Bank of Nigeria"])
 
     subgraph cort["Cort"]
-        join["Join or leave"]
-        tip["Get the latest tip"]
-        answer["Answer YES or NO"]
-        prices["Enter market prices"]
-        send["Check and send tip"]
-        results["View results"]
-        link["Link WhatsApp number"]
-        book["Book a demo"]
-        invite["Invite a booking"]
-        rate["Provide exchange rate"]
+        join(["Join or leave"])
+        tip(["Get the latest tip"])
+        answer(["Answer YES or NO"])
+        prices(["Enter market prices"])
+        send(["Check and send tip"])
+        results(["View results"])
+        link(["Link WhatsApp number"])
+        book(["Book a demo"])
+        invite(["Invite a booking"])
+        rate(["Provide exchange rate"])
     end
 
     family --- join
@@ -182,7 +181,6 @@ flowchart LR
     visitor --- book
     cbn --- rate
 ```
-
 
 ### Architecture
 
@@ -206,10 +204,10 @@ The bot stores nothing about families, so the backend can be replaced without ch
 
 ```mermaid
 sequenceDiagram
-    participant F as Family
+    actor F as Family
     participant B as Bot
     participant S as Backend
-    participant T as Team member
+    actor T as Team member
 
     F->>B: JOIN
     B->>S: seen, then join
