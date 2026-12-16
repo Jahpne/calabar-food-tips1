@@ -231,37 +231,6 @@ sequenceDiagram
     B-->>F: Thank you
 ```
 
-### Activity diagram: how a tip is chosen
-
-```mermaid
-flowchart TD
-    start([Prices saved]) --> p{"Model sure of a rise?"}
-    p -- Yes --> predict[Prediction tip]
-    p -- No --> s{"Rice 15% above usual vs garri?"}
-    s -- Yes --> swap[Swap tip]
-    s -- No --> m{"A market 10% cheaper?"}
-    m -- Yes --> market[Cheaper market tip]
-    m -- No --> r{"A food up 10% this week?"}
-    r -- Yes --> rise[Sharp rise tip]
-    r -- No --> none[Buy as normal]
-    predict --> check
-    swap --> check
-    market --> check
-    rise --> check
-    none --> check
-    check[Person checks the tip] --> send([Send to families])
-```
-
-### State diagram: a family
-
-```mermaid
-stateDiagram-v2
-    [*] --> NotJoined
-    NotJoined --> Joined: JOIN
-    Joined --> Joined: TIP, YES, NO, HELP
-    Joined --> Stopped: STOP (number deleted)
-    Stopped --> Joined: JOIN again
-```
 
 ### Database diagram
 
